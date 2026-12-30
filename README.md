@@ -14,7 +14,7 @@
 > 本包为普通模式（3 免费 + 9 锁定、金币 300/钻石 20），无最高权限模式。
 
 - 小程序名称：**咔嚓脆皮捏捏馆**（简称：脆皮捏捏）
-- AppID：`wx8c8b1c572bf96283`（已写入 `project.config.json`，无需再改）
+- AppID：公开仓库中已用占位符，导入时请填自己的小程序 AppID
 
 ---
 
@@ -25,7 +25,7 @@
 2. 打开开发者工具，用小程序管理员微信扫码登录。
 3. 点「导入项目」，目录选择**本文件夹**（解压后的
    `ruan-hu-hu-wechat-miniprogram` 文件夹，里面要有 `app.json`）。
-4. AppID 会自动读出 `wx8c8b1c572bf96283`，项目名称随意，点「导入」。
+4. AppID 填自己的小程序 AppID（仓库里是占位符），项目名称随意，点「导入」。
 5. 在模拟器里点「编译」，确认首页能捏碎爆浆、图鉴/盲袋/商店/我的都能打开。
 6. 点工具栏「预览」，用手机微信扫码，先在自己手机上真机试一遍
    （震动和咔嚓声在真机上才有效果）。
@@ -70,7 +70,7 @@
 ```
 ruan-hu-hu-wechat-miniprogram/
 ├── app.js / app.json / app.wxss        # 入口、页面与 tabBar、全局样式
-├── project.config.json                 # 项目配置（AppID 已填真值）
+├── project.config.json                 # 项目配置（AppID 为占位符）
 ├── sitemap.json
 ├── assets/
 │   ├── icons/                          # tabBar 本地图标
