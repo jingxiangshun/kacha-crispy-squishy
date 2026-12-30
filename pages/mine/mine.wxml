@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="profile card">
+    <view class="avatar">🧁</view>
+    <view class="profile-name">脆皮捏捏师</view>
+    <view class="muted">{{monthlyCard ? '脆皮月卡会员' : '普通会员 · 免费试玩中'}}</view>
+  </view>
+
+  <view class="stats">
+    <view class="stat card"><view class="stat-num">{{coins}}</view><view class="muted">金币</view></view>
+    <view class="stat card"><view class="stat-num">{{diamonds}}</view><view class="muted">钻石</view></view>
+    <view class="stat card"><view class="stat-num">{{collected}}/12</view><view class="muted">已收集</view></view>
+    <view class="stat card"><view class="stat-num">{{squeezeCount}}</view><view class="muted">总捏数</view></view>
+  </view>
+
+  <button class="btn checkin-btn" bindtap="checkin">
+    {{checkedIn ? '今日已签到 · 连续 ' + streak + ' 天' : '每日签到领金币'}}
+  </button>
+  <button class="btn btn-ghost checkin-btn" open-type="share">邀请朋友一起捏</button>
+
+  <view class="card">
+    <view class="section-title">变现玩法一览（演示）</view>
+    <view class="line">· 3 款免费试玩，脆皮爆浆随便捏；其余付费 / 看广告解锁</view>
+    <view class="line">· 盲袋抽款 + 30 袋 SSR 保底</view>
+    <view class="line">· 礼包阶梯 ¥6 / ¥18 / ¥68，月卡 ¥25 全解锁</view>
+    <view class="line">· 每日签到、捏压奖励、邀请分享裂变</view>
+    <view class="muted">当前支付与广告均为演示流程，不真实扣款、不真实播放广告。</view>
+  </view>
+
+  <button class="btn btn-ghost" bindtap="resetDemo">重置演示数据</button>
+</view>

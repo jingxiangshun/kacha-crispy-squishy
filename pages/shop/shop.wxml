@@ -1,0 +1,42 @@
+<view class="container">
+  <view class="brand">
+    <view class="brand-name">脆皮小店</view>
+    <view class="brand-sub">演示支付 · 不真实扣款</view>
+  </view>
+  <view class="wallet">
+    <view class="wallet-item">🪙 {{coins}}</view>
+    <view class="wallet-item">💎 {{diamonds}}</view>
+  </view>
+
+  <view class="monthly-card">
+    <view class="monthly-title">脆皮月卡</view>
+    <view class="monthly-desc">全图鉴解锁 · 免广告 · 专属包装</view>
+    <button class="btn monthly-btn" bindtap="buyMonthly">
+      {{monthlyCard ? '已开通月卡' : '¥25 开通月卡（演示）'}}
+    </button>
+  </view>
+
+  <view class="section-title">礼包</view>
+  <view class="card pack" wx:for="{{packs}}" wx:key="id">
+    <view class="pack-info">
+      <view class="pack-name">{{item.name}}</view>
+      <view class="muted">{{item.desc}} · {{item.coins}} 金币 + {{item.diamonds}} 钻石</view>
+    </view>
+    <button class="btn pack-btn" data-id="{{item.id}}" bindtap="buyPack">¥{{item.price}}</button>
+  </view>
+
+  <view class="section-title">单款解锁</view>
+  <view class="card pack" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}" bindtap="tapItem">
+    <view class="pack-img-wrap"><image class="pack-img {{item.unlocked ? '' : 'pack-frosted'}}" src="{{item.img}}" mode="aspectFill" /><text class="pack-lock" wx:if="{{!item.unlocked}}">🔒</text></view>
+    <view class="pack-info">
+      <view class="pack-name">{{item.unlocked ? item.name : item.code}}
+        <text class="tag rarity-{{item.rarity}}">{{item.rarity}}</text>
+      </view>
+      <view class="muted">{{item.unlocked ? '已解锁' : '¥' + item.cost.price + ' / ' + item.cost.coins + '金币 / 看广告' + item.cost.ads + '次'}}</view>
+    </view>
+    <view class="muted">{{item.unlocked ? '✓' : '解锁 ›'}}</view>
+  </view>
+</view>
+
+<unlock-modal show="{{showUnlock}}" item="{{unlockItem}}" adDone="{{adDone}}"
+  bindclose="closeUnlock" bindpay="onPay" bindadcomplete="onAdComplete" />

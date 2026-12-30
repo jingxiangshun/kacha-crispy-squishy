@@ -1,0 +1,119 @@
+<view class="container">
+  <view class="brand">
+    <view class="brand-name">咔嚓脆皮捏捏馆</view>
+    <view class="brand-sub">脆皮爆浆 · 慢回弹解压</view>
+  </view>
+  <view class="wallet">
+    <view class="wallet-item">🪙 {{coins}}</view>
+    <view class="wallet-item">💎 {{diamonds}}</view>
+    <view class="wallet-item">已捏 {{count}} 下</view>
+    <view class="wallet-item mute" bindtap="toggleMute">{{muted ? '🔇' : '🔊'}}</view>
+  </view>
+
+  <view class="stage">
+    <view class="arch"></view>
+    <view class="squish-wrap">
+      <view class="floater" wx:for="{{floaters}}" wx:key="id" style="left: {{item.left}}%;">{{item.text}}</view>
+
+      <!-- 脆皮爆浆舞台：图片本身就是脆皮外观 -->
+      <view class="crispy {{squeezed ? (phase === 'crispy' ? 'crispy-squeezed' : 'core-squeezed') : ''}}"
+        bindtouchstart="onSqueezeStart" bindtouchmove="onSqueezeMove"
+        bindtouchend="onSqueezeEnd" bindtouchcancel="onSqueezeEnd">
+        <!-- 馅料层：碎块剥落后从缺口露出 -->
+        <view class="filling-layer {{current.filling.rainbow ? 'filling-rainbow' : ''}}"
+          style="background: radial-gradient(circle at 50% 42%, #fff3d6 0%, {{current.filling.color}} 22%, {{current.filling.deep}} 92%);"></view>
+
+        <!-- 图片碎片块：完整时拼成整图，捏压后逐块剥落飞散 -->
+        <block wx:if="{{damage > 0}}">
+          <view class="shard" wx:for="{{shards}}" wx:key="id"
+            style="left: {{item.left}}rpx; top: {{item.top}}rpx; {{item.style}}">
+            <image class="shard-img" src="{{current.img}}" mode="aspectFill"
+              style="left: {{item.imgLeft}}rpx; top: {{item.imgTop}}rpx;" />
+          </view>
+        </block>
+        <!-- 完整状态整图，碎片接缝不可见 -->
+        <image wx:else class="crispy-img" src="{{current.img}}" mode="aspectFill" />
+
+        <!-- 馅料从裂口渗出 -->
+        <view class="seep" wx:for="{{cracks}}" wx:key="id"
+          style="left: {{item.x}}%; top: {{item.y}}%; width: {{30 + damage * 90}}rpx; height: {{24 + damage * 72}}rpx; opacity: {{0.35 + damage * 0.4}}; background: radial-gradient(circle, {{current.filling.deep}} 0%, {{current.filling.color}} 46%, rgba(255,255,255,0) 72%);"></view>
+        <!-- 指尖放射裂纹 -->
+        <block wx:for="{{cracks}}" wx:key="id" wx:for-item="crack">
+          <view class="crack-ray" wx:for="{{crack.rays}}" wx:key="id"
+            style="left: {{item.x}}%; top: {{item.y}}%; width: {{item.len}}rpx; transform: rotate({{item.deg}}deg);"></view>
+          <view class="crack-dot" style="left: {{crack.x}}%; top: {{crack.y}}%; background: {{current.filling.deep}};"></view>
+        </block>
+
+        <!-- 爆浆流心：从裂口涌出，软芯阶段沉到下方成浆池 -->
+        <view class="ooze {{phase === 'burst' ? 'ooze-burst' : ''}} {{phase === 'core' ? 'ooze-core' : ''}}"
+          wx:if="{{phase !== 'crispy'}}"
+          style="left: {{phase === 'core' ? 50 : burstX}}%; top: {{phase === 'core' ? 82 : burstY}}%; background: radial-gradient(circle at 42% 38%, rgba(255,255,255,.6) 0%, {{current.filling.color}} 42%, {{current.filling.deep}} 92%);">
+          <view class="ooze-shine"></view>
+          <block wx:if="{{phase === 'burst'}}">
+            <view class="ooze-drip drip-1" style="background: linear-gradient(180deg, {{current.filling.color}}, {{current.filling.deep}});"></view>
+            <view class="ooze-drip drip-2" style="background: linear-gradient(180deg, {{current.filling.color}}, {{current.filling.deep}});"></view>
+            <view class="ooze-drip drip-3" style="background: linear-gradient(180deg, {{current.filling.color}}, {{current.filling.deep}});"></view>
+          </block>
+        </view>
+
+        <!-- 碎屑与爆浆液滴 -->
+        <view class="particle {{item.round ? 'particle-round' : ''}}" wx:for="{{particles}}" wx:key="id"
+          style="left: {{item.x}}%; top: {{item.y}}%; width: {{item.size}}rpx; height: {{item.size}}rpx; background: {{item.color}}; transform: translate({{item.moved ? item.dx : 0}}rpx, {{item.moved ? item.dy : 0}}rpx) rotate({{item.moved ? item.rot : 0}}deg); opacity: {{item.moved ? 0 : 1}};"></view>
+
+        <view class="crispy-hint" wx:if="{{phase === 'crispy' && damage < 0.45}}">脆皮完整 · 按压咔嚓裂开</view>
+        <view class="burst-label" wx:if="{{phase === 'burst'}}"
+          style="background: linear-gradient(90deg, {{current.filling.deep}}, {{current.filling.color}});">爆浆！{{current.filling.name}}</view>
+      </view>
+      <view class="shadow {{squeezed ? 'shadow-wide' : ''}}"></view>
+    </view>
+
+    <view class="stage-name">{{current.name}}</view>
+    <view class="stage-tags">
+      <text class="tag rarity-{{current.rarity}}">{{current.rarity}}</text>
+      <text class="tag">{{current.feel}}</text>
+      <text class="tag">{{current.scent}}</text>
+      <text class="tag">馅料 · {{current.filling.name}}</text>
+    </view>
+
+    <!-- 脆皮完整度 + 恢复原样 -->
+    <view class="crispy-bar">
+      <view class="crispy-status">
+        <text wx:if="{{phase === 'crispy'}}">脆皮完整度 {{intactPct}}%</text>
+        <text wx:elif="{{phase === 'burst'}}">爆浆 · {{current.filling.name}}</text>
+        <text wx:else>软芯慢回弹 · {{current.filling.name}}</text>
+      </view>
+      <view class="intact-track">
+        <view class="intact-fill" style="width: {{phase === 'crispy' ? intactPct : 0}}%; background: linear-gradient(90deg, {{current.filling.deep}}, {{current.filling.color}});"></view>
+      </view>
+      <button class="restore-btn" bindtap="onRestore">↺ 恢复原样</button>
+    </view>
+    <view class="muted center">{{phase === 'crispy' ? '按住捏碎脆皮，裂纹放射、碎块剥落、爆浆流心' : '爆浆后是软芯，按住慢回弹；点恢复原样无限重玩'}}</view>
+  </view>
+
+  <view class="section-title">免费试玩 · 3 款</view>
+  <view class="row">
+    <view class="mini {{current.id === item.id ? 'mini-active' : ''}}"
+      wx:for="{{items}}" wx:key="id" wx:if="{{item.free}}"
+      data-id="{{item.id}}" bindtap="pick">
+      <image class="mini-img" src="{{item.img}}" mode="aspectFill" />
+      <view class="mini-name">{{item.name}}</view>
+      <view class="muted">{{item.feel}} · {{item.filling.name}} · 免费</view>
+    </view>
+  </view>
+
+  <view class="section-title">尚未出炉 · 点击解锁</view>
+  <view class="grid">
+    <view class="mini locked" wx:for="{{items}}" wx:key="id" wx:if="{{!item.free}}"
+      data-id="{{item.id}}" bindtap="pick">
+      <view class="mini-img-wrap">
+        <image class="mini-img {{item.unlocked ? '' : 'mini-frosted'}}" src="{{item.img}}" mode="aspectFill" />
+        <view class="mini-lock" wx:if="{{!item.unlocked}}">🔒</view>
+      </view>
+      <view class="mini-name">{{item.unlocked ? item.name : item.code}}</view>
+      <view class="muted">{{item.rarity}} · {{item.unlocked ? '已解锁' : '付费/广告解锁'}}</view>
+    </view>
+  </view>
+</view>
+
+<unlock-modal show="{{showUnlock}}" item="{{unlockItem}}" adDone="{{adDone}}"
+  bindclose="closeUnlock" bindpay="onPay" bindadcomplete="onAdComplete" />

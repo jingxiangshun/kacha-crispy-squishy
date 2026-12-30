@@ -1,0 +1,28 @@
+<view class="mask" wx:if="{{show && item}}" bindtap="close">
+  <view class="sheet" catchtap="">
+    <image class="sheet-img" src="{{item.img}}" mode="aspectFill" />
+    <view class="sheet-name">{{item.name}}</view>
+    <view>
+      <text class="tag rarity-{{item.rarity}}">{{item.rarity}}</text>
+      <text class="tag">{{item.feel}}</text>
+      <text class="tag">{{item.scent}}</text><text class="tag">爆浆 · {{item.filling.name}}</text>
+    </view>
+    <view class="sheet-clue">{{item.clue}}</view>
+
+    <block wx:if="{{!adPlaying}}">
+      <button class="btn pay-btn" data-method="demo" bindtap="pay">¥{{cost.price}} 立即解锁（演示支付）</button>
+      <view class="pay-row">
+        <button class="btn btn-ghost half" data-method="coins" bindtap="pay">{{cost.coins}} 金币解锁</button>
+        <button class="btn btn-ghost half" data-method="diamonds" bindtap="pay">{{cost.diamonds}} 钻石解锁</button>
+      </view>
+      <button class="btn ad-btn" bindtap="watchAd">看广告免费解锁（{{adDone}}/{{cost.ads}}）</button>
+      <view class="muted center">广告为模拟演示，正式版接激励视频广告</view>
+    </block>
+
+    <view class="ad-box" wx:if="{{adPlaying}}">
+      <view class="ad-title">广告播放中…</view>
+      <view class="ad-count">{{countdown}}</view>
+      <view class="muted">模拟激励广告，看完自动计入解锁进度</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="brand">
+    <view class="brand-name">脆皮图鉴 · 第一季</view>
+    <view class="brand-sub">已收集 {{collected}} / 12</view>
+  </view>
+  <view class="grid">
+    <view class="collect-card {{item.unlocked ? '' : 'locked-card'}}"
+      wx:for="{{items}}" wx:key="id" data-id="{{item.id}}" bindtap="tapCard">
+      <view class="card-visual" style="background: linear-gradient(145deg, {{item.colors[0]}}, {{item.colors[1]}});">
+        <image class="card-img {{item.unlocked ? '' : 'card-frosted'}}" src="{{item.img}}" mode="aspectFill" /><text class="card-lock" wx:if="{{!item.unlocked}}">🔒</text>
+        <view class="frost" wx:if="{{!item.unlocked}}"></view>
+        <view class="seal" wx:if="{{!item.unlocked}}">未拆封</view>
+        <view class="glow" wx:if="{{!item.unlocked && (item.rarity === 'SR' || item.rarity === 'SSR')}}"></view>
+      </view>
+      <view class="card-name">{{item.unlocked ? item.name : '代号 · ' + item.code}}</view>
+      <view>
+        <text class="tag rarity-{{item.rarity}}">{{item.rarity}}</text>
+        <text class="tag">{{item.feel}}</text>
+      </view>
+      <view class="muted card-clue">{{item.clue}}</view>
+      <view class="muted">{{item.scent}} · 柔软度 {{item.softness}}</view>
+      <block wx:if="{{!item.unlocked}}">
+        <view class="bake-bar"><view class="bake-fill" style="width: {{item.bake}}%;"></view></view>
+        <view class="muted">烘烤进度 {{item.bake}}% · 点击解锁</view>
+      </block>
+      <view class="free-badge" wx:if="{{item.free}}">免费试玩</view>
+    </view>
+  </view>
+</view>
+
+<unlock-modal show="{{showUnlock}}" item="{{unlockItem}}" adDone="{{adDone}}"
+  bindclose="closeUnlock" bindpay="onPay" bindadcomplete="onAdComplete" />

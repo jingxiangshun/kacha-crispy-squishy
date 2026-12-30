@@ -1,0 +1,36 @@
+<view class="container">
+  <view class="brand">
+    <view class="brand-name">脆皮盲袋</view>
+    <view class="brand-sub">撕开封口，揭晓今晚的款</view>
+  </view>
+  <view class="wallet">
+    <view class="wallet-item">🪙 {{coins}}</view>
+    <view class="wallet-item">保底进度 {{pity}}/{{pityMax}}</view>
+    <view class="wallet-item">未解锁 {{remaining}} 款</view>
+  </view>
+
+  <view class="bag-stage">
+    <view class="bag {{opening ? 'bag-opening' : ''}}">
+      <view class="bag-seal">咔嚓脆皮</view>
+      <image wx:if="{{result}}" class="bag-img" src="{{result.img}}" mode="aspectFill" /><text wx:else class="bag-emoji">🎁</text>
+      <view class="bag-text">{{opening ? '撕封口中…' : (result ? result.name : '未拆封盲袋')}}</view>
+      <view wx:if="{{result}}">
+        <text class="tag rarity-{{result.rarity}}">{{result.rarity}}</text>
+        <text class="tag">{{result.feel}}</text>
+        <text class="tag">{{result.scent}}</text>
+      </view>
+    </view>
+  </view>
+
+  <button class="btn draw-btn" bindtap="draw">{{cost}} 金币开一袋</button>
+  <button class="btn btn-ghost" wx:if="{{result}}" bindtap="goSqueeze">去捏它</button>
+
+  <view class="card rates">
+    <view class="section-title">概率公示</view>
+    <view class="rate-row" wx:for="{{rates}}" wx:key="rarity">
+      <text class="tag rarity-{{item.rarity}}">{{item.rarity}}</text>
+      <text>{{item.rate}}%</text>
+    </view>
+    <view class="muted">盲袋不抽免费试玩款，抽中锁定款直接解锁；{{pityMax}} 袋保底出 SSR。</view>
+  </view>
+</view>

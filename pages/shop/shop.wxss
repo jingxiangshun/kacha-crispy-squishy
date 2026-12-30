@@ -1,0 +1,22 @@
+.monthly-card {
+  border-radius: 32rpx; padding: 36rpx; margin-bottom: 30rpx; color: #5b4030;
+  background: linear-gradient(135deg, #f7d774, #eebd8d 55%, #e8a460);
+  box-shadow: 0 16rpx 38rpx rgba(200,150,70,.35);
+}
+.monthly-title { font-size: 42rpx; font-weight: 700; letter-spacing: 4rpx; }
+.monthly-desc { margin: 12rpx 0 26rpx; color: #7a5a34; }
+.monthly-btn { background: #5b4030; }
+.pack { display: flex; align-items: center; gap: 22rpx; }
+.pack-info { flex: 1; }
+.pack-name { font-size: 32rpx; font-weight: 700; margin-bottom: 8rpx; }
+.pack-btn { width: 170rpx; flex: none; }
+.pack-emoji {
+  width: 96rpx; height: 96rpx; border-radius: 50%; flex: none;
+  font-size: 50rpx; line-height: 96rpx; text-align: center;
+  box-shadow: inset -10rpx -14rpx 22rpx rgba(0,0,0,.12), inset 8rpx 10rpx 18rpx rgba(255,255,255,.65);
+}
+
+.pack-img-wrap { position: relative; flex: none; }
+.pack-img { position: relative; z-index: 1; width: 104rpx; height: 104rpx; border-radius: 28rpx; display: block; }
+.pack-frosted { opacity: .55; filter: blur(3rpx) saturate(.7); }
+.pack-lock { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%,-50%); font-size: 38rpx; }
